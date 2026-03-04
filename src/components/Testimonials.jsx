@@ -37,37 +37,33 @@ const Testimonials = () => {
                     </h2>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                     {reviews.map((rev, i) => (
                         <motion.div
                             key={i}
-                            initial={{ opacity: 0, y: 30 }}
+                            initial={{ opacity: 0, y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
-                            transition={{ delay: i * 0.1, duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-                            className="relative group p-14 border border-white/5 bg-gradient-to-br from-[var(--midnight)] to-[var(--ultra-dark)] hover:border-[var(--premium-gold)]/30 transition-all duration-1000 overflow-hidden shadow-2xl"
+                            transition={{ delay: i * 0.1, duration: 0.8 }}
+                            className="p-8 border border-white/5 bg-white/[0.02] hover:bg-white/[0.04] transition-all duration-500"
                         >
-                            {/* Decorative Elements */}
-                            <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-[var(--premium-gold)]/20 to-transparent scale-x-0 group-hover:scale-x-100 transition-transform duration-1000" />
-                            <div className="absolute -right-10 -top-10 w-32 h-32 bg-[var(--premium-gold)]/5 rounded-full blur-3xl group-hover:bg-[var(--premium-gold)]/20 transition-all duration-1000" />
+                            <Quote size={18} className="text-[var(--premium-gold)] opacity-50 mb-8" />
 
-                            <Quote size={24} className="text-[var(--premium-gold)] opacity-30 mb-12 transform -translate-x-2 group-hover:translate-x-0 transition-transform duration-700" strokeWidth={1} />
-
-                            <p className="text-[var(--text-dim)] text-[13px] italic leading-[1.8] mb-14 tracking-[0.08em] font-light uppercase group-hover:text-white transition-colors duration-700">
+                            <p className="text-[var(--text-dim)] text-[11px] italic leading-loose mb-10 tracking-widest uppercase font-light">
                                 "{rev.text}"
                             </p>
 
-                            <div className="flex items-center gap-6 mt-auto">
-                                <div className="relative w-14 h-14 overflow-hidden rounded-sm border border-white/10 group-hover:border-[var(--premium-gold)]/40 transition-colors duration-1000">
+                            <div className="flex items-center gap-4 mt-auto">
+                                <div className="w-10 h-10 overflow-hidden rounded-full border border-white/10">
                                     <img
                                         src={rev.img}
                                         alt={rev.name}
-                                        className="w-full h-full object-cover grayscale opacity-40 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-110 transition-all duration-[1.5s]"
+                                        className="w-full h-full object-cover grayscale opacity-80"
                                     />
                                 </div>
-                                <div className="space-y-1.5 pt-1">
-                                    <h4 className="text-[11px] uppercase tracking-[0.3em] font-bold text-white group-hover:text-[var(--premium-gold)] transition-colors duration-700">{rev.name}</h4>
-                                    <p className="text-[9px] text-[var(--premium-gold)]/50 uppercase tracking-[0.25em] font-medium">{rev.role}</p>
+                                <div className="space-y-0.5">
+                                    <h4 className="text-[10px] uppercase tracking-[0.2em] font-bold text-white">{rev.name}</h4>
+                                    <p className="text-[8px] text-[var(--premium-gold)] uppercase tracking-widest">{rev.role}</p>
                                 </div>
                             </div>
                         </motion.div>
