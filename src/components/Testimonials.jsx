@@ -37,33 +37,41 @@ const Testimonials = () => {
                     </h2>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div className="space-y-40">
                     {reviews.map((rev, i) => (
                         <motion.div
                             key={i}
-                            initial={{ opacity: 0, y: 20 }}
+                            initial={{ opacity: 0, y: 50 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
-                            transition={{ delay: i * 0.1, duration: 0.8 }}
-                            className="p-8 border border-white/5 bg-white/[0.02] hover:bg-white/[0.04] transition-all duration-500"
+                            transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+                            className={`flex flex-col ${i % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'} gap-20 items-center justify-between`}
                         >
-                            <Quote size={18} className="text-[var(--premium-gold)] opacity-50 mb-8" />
+                            {/* Quote Text */}
+                            <div className={`lg:w-7/12 ${i % 2 === 0 ? 'text-left' : 'text-right'}`}>
+                                <Quote size={32} className={`text-[var(--premium-gold)] opacity-20 mb-12 ${i % 2 === 0 ? '' : 'ml-auto'}`} strokeWidth={1} />
+                                <p className="text-4xl md:text-5xl lg:text-6xl font-serif italic text-white leading-tight tracking-tight">
+                                    "{rev.text}"
+                                </p>
+                            </div>
 
-                            <p className="text-[var(--text-dim)] text-[11px] italic leading-loose mb-10 tracking-widest uppercase font-light">
-                                "{rev.text}"
-                            </p>
-
-                            <div className="flex items-center gap-4 mt-auto">
-                                <div className="w-10 h-10 overflow-hidden rounded-full border border-white/10">
-                                    <img
-                                        src={rev.img}
-                                        alt={rev.name}
-                                        className="w-full h-full object-cover grayscale opacity-80"
-                                    />
+                            {/* Author Branding */}
+                            <div className={`lg:w-3/12 flex flex-col items-center ${i % 2 === 0 ? 'lg:items-start' : 'lg:items-end'} space-y-8`}>
+                                <div className="relative">
+                                    <div className="w-20 h-20 rounded-full border border-[var(--premium-gold)]/20 p-1">
+                                        <img
+                                            src={rev.img}
+                                            alt={rev.name}
+                                            className="w-full h-full object-cover rounded-full grayscale opacity-60"
+                                        />
+                                    </div>
+                                    <div className="absolute -right-2 -bottom-2 w-8 h-8 bg-[var(--premium-gold)] rounded-full flex items-center justify-center text-[var(--ultra-dark)]">
+                                        <Quote size={12} fill="currentColor" />
+                                    </div>
                                 </div>
-                                <div className="space-y-0.5">
-                                    <h4 className="text-[10px] uppercase tracking-[0.2em] font-bold text-white">{rev.name}</h4>
-                                    <p className="text-[8px] text-[var(--premium-gold)] uppercase tracking-widest">{rev.role}</p>
+                                <div className={`text-center ${i % 2 === 0 ? 'lg:text-left' : 'lg:text-right'} space-y-2`}>
+                                    <h4 className="text-[11px] uppercase tracking-[0.5em] font-bold text-white">{rev.name}</h4>
+                                    <p className="text-[9px] text-[var(--premium-gold)] uppercase tracking-[0.4em] font-medium">{rev.role}</p>
                                 </div>
                             </div>
                         </motion.div>

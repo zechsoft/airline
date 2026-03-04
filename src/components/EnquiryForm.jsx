@@ -4,88 +4,91 @@ import { ArrowRight } from 'lucide-react';
 
 const EnquiryForm = () => {
     return (
-        <section className="bg-[var(--midnight)] py-32 relative overflow-hidden">
-            {/* Ambient Background */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1000px] h-[1000px] bg-[var(--premium-gold)]/5 rounded-full blur-[200px] -z-0" />
+        <section id="contact" className="py-40 bg-[var(--ultra-dark)] relative border-t border-white/5 overflow-hidden">
+            {/* Background Branding Watermark */}
+            <div className="absolute top-0 right-0 text-[15vw] font-serif italic text-white/[0.02] select-none pointer-events-none -translate-y-1/2 translate-x-1/4">
+                Inquiry
+            </div>
 
-            <div className="container relative z-10">
-                <div className="grid lg:grid-cols-2 gap-24 items-start">
-                    <div>
-                        <span className="text-[var(--premium-gold)] text-[10px] uppercase tracking-[0.4em] font-bold mb-6 block">CONCIERGE</span>
-                        <h2 className="text-6xl md:text-8xl font-light leading-tight mb-10">
-                            The <span className="italic">Inquiry</span>
-                        </h2>
-                        <p className="text-[var(--text-dim)] text-lg font-light leading-relaxed max-w-md mb-12">
-                            Share your aspirations with our curators. We will design a journey as unique as your own signature.
-                        </p>
+            <div className="container">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-20">
+                    {/* Left Side: Branding & Timeline */}
+                    <div className="lg:col-span-5 space-y-24">
+                        <div className="space-y-8">
+                            <span className="text-[10px] uppercase tracking-[0.6em] text-[var(--premium-gold)] font-bold">The Concierge</span>
+                            <h2 className="text-7xl md:text-8xl font-serif italic text-white leading-none">
+                                The <span className="block italic pl-12 text-[var(--premium-gold)]">Inquiry</span>
+                            </h2>
+                            <p className="text-sm text-[var(--text-dim)] uppercase tracking-[0.2em] leading-loose max-w-sm">
+                                Define your vision. Our curators will craft a journey that transcends expectations.
+                            </p>
+                        </div>
 
-                        <div className="space-y-12">
+                        <div className="space-y-16 relative">
+                            <div className="absolute left-[3px] top-0 w-[0.5px] h-full bg-white/10" />
                             {[
-                                { title: "CONSULTATION", desc: "Speak with a dedicated travel specialist to discuss your vision." },
-                                { title: "CURATION", desc: "A bespoke itinerary crafted exclusively for your desires." },
-                                { title: "DEPARTURE", desc: "Seamless execution of your extraordinary voyage." }
+                                { title: "CONSULTATION", desc: "A private dialogue with our elite specialists." },
+                                { title: "CURATION", desc: "The artistic assembly of your bespoke voyage." },
+                                { title: "DEPARTURE", desc: "Flawless transition into the extraordinary." }
                             ].map((item, i) => (
-                                <div key={i} className="flex gap-8 group">
-                                    <div className="pt-1">
-                                        <div className="w-8 h-8 rounded-full border border-[var(--premium-gold)]/30 flex items-center justify-center text-[10px] text-[var(--premium-gold)] font-bold group-hover:bg-[var(--premium-gold)] group-hover:text-[var(--ultra-dark)] transition-all duration-500">
-                                            0{i + 1}
-                                        </div>
-                                    </div>
-                                    <div className="space-y-2">
-                                        <h4 className="text-[11px] uppercase tracking-[0.3em] font-bold text-white/90">{item.title}</h4>
-                                        <p className="text-xs text-[var(--text-dim)] uppercase tracking-widest leading-relaxed max-w-[300px]">{item.desc}</p>
+                                <div key={i} className="flex gap-10 group relative">
+                                    <div className="w-1.5 h-1.5 rounded-full bg-white/20 border border-[var(--premium-gold)] absolute left-0 top-1.5 group-hover:scale-150 group-hover:bg-[var(--premium-gold)] transition-all duration-500" />
+                                    <div className="pl-6 space-y-2">
+                                        <h4 className="text-[10px] uppercase tracking-[0.4em] font-bold text-white/40 group-hover:text-[var(--premium-gold)] transition-colors duration-500">{item.title}</h4>
+                                        <p className="text-[11px] text-[var(--text-dim)] uppercase tracking-[0.15em] font-light leading-relaxed">{item.desc}</p>
                                     </div>
                                 </div>
                             ))}
                         </div>
                     </div>
 
-                    <motion.div
-                        initial={{ opacity: 0, x: 20 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 1 }}
-                        className="glass-panel p-12 md:p-16 relative overflow-hidden"
-                    >
-                        <form className="space-y-10">
-                            <div className="grid md:grid-cols-2 gap-8">
-                                <div className="space-y-3">
-                                    <label className="text-[10px] uppercase tracking-[0.3em] font-bold text-white/60">Full Name</label>
-                                    <input type="text" className="w-full bg-white/5 border border-white/10 p-4 outline-none focus:border-[var(--premium-gold)]/50 transition-colors text-sm placeholder:text-white/20" placeholder="e.g. Alexander Vance" />
+                    {/* Right Side: Elite Form */}
+                    <div className="lg:col-span-7 pt-12">
+                        <form className="space-y-20">
+                            <div className="grid md:grid-cols-2 gap-16">
+                                <div className="space-y-6 group">
+                                    <label className="text-[10px] uppercase tracking-[0.5em] font-bold text-white/30 group-focus-within:text-[var(--premium-gold)] transition-colors">Name</label>
+                                    <input type="text" className="w-full bg-transparent border-b border-white/10 py-4 outline-none focus:border-[var(--premium-gold)] transition-all duration-700 text-base placeholder:text-white/5 focus:placeholder:opacity-0 font-light" placeholder="ELITE GUEST" />
                                 </div>
-                                <div className="space-y-3">
-                                    <label className="text-[10px] uppercase tracking-[0.3em] font-bold text-white/60">Email Address</label>
-                                    <input type="email" className="w-full bg-white/5 border border-white/10 p-4 outline-none focus:border-[var(--premium-gold)]/50 transition-colors text-sm placeholder:text-white/20" placeholder="vance@luxury.com" />
+                                <div className="space-y-6 group">
+                                    <label className="text-[10px] uppercase tracking-[0.5em] font-bold text-white/30 group-focus-within:text-[var(--premium-gold)] transition-colors">Email</label>
+                                    <input type="email" className="w-full bg-transparent border-b border-white/10 py-4 outline-none focus:border-[var(--premium-gold)] transition-all duration-700 text-base placeholder:text-white/5 focus:placeholder:opacity-0 font-light" placeholder="CONCIERGE@ADDRESS.COM" />
                                 </div>
                             </div>
 
-                            <div className="space-y-3">
-                                <label className="text-[10px] uppercase tracking-[0.3em] font-bold text-white/60">Select Enclave</label>
+                            <div className="space-y-6 group">
+                                <label className="text-[10px] uppercase tracking-[0.5em] font-bold text-white/30 group-focus-within:text-[var(--premium-gold)] transition-colors">Destination Enclave</label>
                                 <div className="relative">
-                                    <select className="w-full bg-white/5 border border-white/10 p-4 outline-none focus:border-[var(--premium-gold)]/50 transition-colors text-sm appearance-none cursor-pointer text-white/40">
+                                    <select className="w-full bg-transparent border-b border-white/10 py-4 outline-none focus:border-[var(--premium-gold)] transition-all duration-700 text-base appearance-none cursor-pointer text-white/40 uppercase tracking-widest font-light">
                                         <option className="bg-[var(--ultra-dark)]">MALDIVES ARCHIPELAGO</option>
                                         <option className="bg-[var(--ultra-dark)]">SWISS ALPS ENCLAVE</option>
                                         <option className="bg-[var(--ultra-dark)]">AMALFI COAST ESTATE</option>
                                         <option className="bg-[var(--ultra-dark)]">KYOTO ZEN GARDENS</option>
                                     </select>
-                                    <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none opacity-40">
-                                        <svg width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor"><path d="M1 1L5 5L9 1" strokeWidth="1.5" /></svg>
+                                    <div className="absolute right-0 top-1/2 -translate-y-1/2 pointer-events-none opacity-20">
+                                        <ArrowRight size={14} className="rotate-90" />
                                     </div>
                                 </div>
                             </div>
 
-                            <div className="space-y-3">
-                                <label className="text-[10px] uppercase tracking-[0.3em] font-bold text-white/60">Your Vision</label>
-                                <textarea rows="4" className="w-full bg-white/5 border border-white/10 p-4 outline-none focus:border-[var(--premium-gold)]/50 transition-colors text-sm resize-none placeholder:text-white/20" placeholder="Describe your dream journey..."></textarea>
+                            <div className="space-y-6 group">
+                                <label className="text-[10px] uppercase tracking-[0.5em] font-bold text-white/30 group-focus-within:text-[var(--premium-gold)] transition-colors">Message of Intent</label>
+                                <textarea rows="3" className="w-full bg-transparent border-b border-white/10 py-4 outline-none focus:border-[var(--premium-gold)] transition-all duration-700 text-base resize-none placeholder:text-white/5 focus:placeholder:opacity-0 font-light" placeholder="DESCRIBE YOUR VISION..."></textarea>
                             </div>
 
-                            <div className="pt-4">
-                                <button className="w-full py-5 bg-[var(--premium-gold)] text-[var(--ultra-dark)] text-[11px] uppercase tracking-[0.4em] font-bold hover:bg-[var(--accent-gold)] transition-all duration-300 flex items-center justify-center gap-3 group">
-                                    Send Inquiry <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
-                                </button>
+                            <div className="pt-8">
+                                <motion.button
+                                    whileHover={{ x: 20 }}
+                                    className="flex items-center gap-8 group"
+                                >
+                                    <div className="w-16 h-16 rounded-full border border-[var(--premium-gold)] flex items-center justify-center group-hover:bg-[var(--premium-gold)] group-hover:text-[var(--ultra-dark)] transition-all duration-500">
+                                        <ArrowRight size={20} />
+                                    </div>
+                                    <span className="text-[11px] uppercase tracking-[0.6em] font-bold text-white">Initiate Private Dialogue</span>
+                                </motion.button>
                             </div>
                         </form>
-                    </motion.div>
+                    </div>
                 </div>
             </div>
         </section>

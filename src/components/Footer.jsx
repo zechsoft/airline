@@ -4,12 +4,9 @@ import { Instagram, Facebook, Youtube, Send, MapPin, Phone, Mail } from 'lucide-
 
 const Footer = () => {
     return (
-        <footer className="bg-[var(--ultra-dark)] pt-32 pb-12 border-t border-white/5 relative overflow-hidden">
+        <footer className="bg-[var(--ultra-dark)] pt-24 pb-12 border-t border-white/5 relative overflow-hidden">
             {/* Background Texture/glow */}
             <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[var(--premium-gold)]/5 rounded-full blur-[150px] -z-10" />
-            <div className="absolute -bottom-20 -left-20 text-[20vw] font-bold text-white/[0.02] select-none pointer-events-none tracking-tighter uppercase leading-none">
-                DCRUISE
-            </div>
 
             <div className="container">
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 mb-24">
@@ -26,10 +23,10 @@ const Footer = () => {
                                 <motion.a
                                     key={i}
                                     href="#"
-                                    whileHover={{ y: -5, opacity: 1, scale: 1.1 }}
-                                    className="w-11 h-11 flex items-center justify-center border border-white/5 rounded-full hover:border-[var(--premium-gold)]/30 hover:bg-[var(--premium-gold)]/[0.02] transition-all duration-700 opacity-30 text-white"
+                                    whileHover={{ y: -3, color: 'var(--premium-gold)' }}
+                                    className="w-10 h-10 flex items-center justify-center border border-white/10 rounded-full hover:border-[var(--premium-gold)] transition-colors duration-300 opacity-60 hover:opacity-100"
                                 >
-                                    <Icon size={15} strokeWidth={1} />
+                                    <Icon size={16} strokeWidth={1} />
                                 </motion.a>
                             ))}
                         </div>
@@ -61,36 +58,33 @@ const Footer = () => {
 
                     {/* Contact */}
                     <div>
-                        <h4 className="text-[9px] uppercase tracking-[0.4em] font-bold mb-12 text-[var(--premium-gold)]">Reach</h4>
-                        <ul className="space-y-10 text-[10px] tracking-[0.2em] uppercase text-white/30">
-                            <li className="flex gap-5 group cursor-pointer">
-                                <div className="w-10 h-10 flex items-center justify-center border border-white/5 rounded-full group-hover:border-[var(--premium-gold)]/30 transition-colors duration-700">
-                                    <MapPin size={14} className="text-[var(--premium-gold)] opacity-50 group-hover:opacity-100 transition-opacity" strokeWidth={1} />
-                                </div>
-                                <span className="leading-relaxed pt-2 group-hover:text-white transition-colors duration-700">123 Luxury Avenue <br />Chennai, IN 600001</span>
+                        <h4 className="text-[9px] uppercase tracking-[0.6em] font-bold mb-12 text-[var(--premium-gold)]">The Reach</h4>
+                        <ul className="space-y-8 text-[10px] tracking-[0.2em] uppercase text-white/30 font-light">
+                            <li className="flex gap-6 items-start">
+                                <MapPin size={14} className="text-[var(--premium-gold)]/40 shrink-0 mt-0.5" strokeWidth={1} />
+                                <span className="leading-relaxed">123 Luxury Avenue <br />Suite 900, CH 600001</span>
                             </li>
-                            <li className="flex gap-5 group cursor-pointer items-center">
-                                <div className="w-10 h-10 flex items-center justify-center border border-white/5 rounded-full group-hover:border-[var(--premium-gold)]/30 transition-colors duration-700">
-                                    <Phone size={14} className="text-[var(--premium-gold)] opacity-50 group-hover:opacity-100 transition-opacity" strokeWidth={1} />
-                                </div>
-                                <span className="tracking-[0.2em] group-hover:text-white transition-colors duration-700">+91 9600 xxx xxx</span>
+                            <li className="flex gap-6 items-center">
+                                <Phone size={14} className="text-[var(--premium-gold)]/40 shrink-0" strokeWidth={1} />
+                                <span>+91 9600 xxx xxx</span>
                             </li>
-                            <li className="flex gap-5 group cursor-pointer items-center">
-                                <div className="w-10 h-10 flex items-center justify-center border border-white/5 rounded-full group-hover:border-[var(--premium-gold)]/30 transition-colors duration-700">
-                                    <Mail size={14} className="text-[var(--premium-gold)] opacity-50 group-hover:opacity-100 transition-opacity" strokeWidth={1} />
-                                </div>
-                                <span className="tracking-[0.15em] lowercase group-hover:text-white transition-colors duration-700">concierge@dcruise.luxury</span>
+                            <li className="flex gap-6 items-center">
+                                <Mail size={14} className="text-[var(--premium-gold)]/40 shrink-0" strokeWidth={1} />
+                                <span className="lowercase tracking-widest">concierge@dcruise.luxury</span>
                             </li>
                         </ul>
                     </div>
                 </div>
 
+                {/* Footer Bottom */}
                 <div className="pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-8">
-                    <p className="text-[8px] uppercase tracking-[0.4em] text-white/20">© 2026 Dcruise Haute Voyage. All Rights Reserved.</p>
-                    <div className="flex gap-12 text-[8px] uppercase tracking-[0.4em] text-white/20">
-                        <a href="#" className="hover:text-white transition-colors duration-500">Privacy Policy</a>
-                        <a href="#" className="hover:text-white transition-colors duration-500">Terms of Use</a>
-                        <a href="#" className="hover:text-white transition-colors duration-500">Legal</a>
+                    <p className="text-[9px] uppercase tracking-[0.4em] text-white/20 font-light">
+                        © 2026 DCRUISE HAUTE VOYAGE. ALL RIGHTS RESERVED.
+                    </p>
+                    <div className="flex gap-12 text-[9px] uppercase tracking-[0.3em] text-white/20 font-light">
+                        <a href="#" className="hover:text-[var(--premium-gold)] transition-colors">Privacy</a>
+                        <a href="#" className="hover:text-[var(--premium-gold)] transition-colors">Terms</a>
+                        <a href="#" className="hover:text-[var(--premium-gold)] transition-colors">Sitemap</a>
                     </div>
                 </div>
             </div>

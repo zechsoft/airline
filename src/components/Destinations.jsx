@@ -39,72 +39,48 @@ const Destinations = () => {
                     <motion.div
                         initial={{ scaleX: 0 }}
                         whileInView={{ scaleX: 1 }}
-                        transition={{ duration: 1.5 }}
-                        className="w-40 h-[1px] bg-[var(--premium-gold)] origin-left"
+                        transition={{ duration: 1, ease: "circOut" }}
+                        className="w-24 h-[1px] bg-[var(--premium-gold)] origin-left mb-16"
                     />
                 </div>
 
-                <div className="space-y-40">
-                    {/* India */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
                         {indiaDestinations.map((dest, i) => (
-                            <DestCard
-                                key={i}
-                                dest={dest}
-                                index={i}
-                                className={i % 4 === 1 || i % 4 === 2 ? "lg:mt-20" : ""}
-                            />
+                            <DestCard key={i} dest={dest} index={i} />
+                        ))}
+                        {internationalDestinations.map((dest, i) => (
+                            <DestCard key={i + 3} dest={dest} index={i + 3} />
                         ))}
                     </div>
-
-                    <div className="mt-40">
-                        <div className="flex justify-between items-end mb-16">
-                            <h3 className="text-[11px] uppercase tracking-[0.6em] text-white/30 font-bold">Global Enclaves</h3>
-                            <button className="text-[var(--premium-gold)] text-[10px] uppercase tracking-[0.4em] font-bold border-b border-[var(--premium-gold)]/30 hover:border-[var(--premium-gold)] pb-2 transition-all duration-500">View Global Map</button>
-                        </div>
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                            {internationalDestinations.map((dest, i) => (
-                                <DestCard
-                                    key={i}
-                                    dest={dest}
-                                    index={i}
-                                    className={i % 4 === 1 || i % 4 === 2 ? "lg:-mt-20" : ""}
-                                />
-                            ))}
-                        </div>
-                    </div>
                 </div>
-            </div>
         </section>
     );
 };
 
-const DestCard = ({ dest, index, className = "" }) => (
+const DestCard = ({ dest, index }) => (
     <motion.div
-        initial={{ opacity: 0, y: 50 }}
+        initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        transition={{ delay: index * 0.1, duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-        className={`group relative h-[600px] overflow-hidden cursor-pointer bg-[var(--midnight)] ${className}`}
+        transition={{ delay: index * 0.1, duration: 0.8 }}
+        className="group relative h-[550px] overflow-hidden cursor-pointer"
     >
+        {/* Main Image */}
         <div
-            className="absolute inset-0 bg-cover bg-center transition-transform duration-[2.5s] scale-110 group-hover:scale-105 opacity-70 group-hover:opacity-100"
+            className="absolute inset-0 bg-cover bg-center transition-transform duration-[1.5s] scale-105 group-hover:scale-100"
             style={{ backgroundImage: `url(${dest.img})` }}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[var(--ultra-dark)] via-[var(--ultra-dark)]/20 to-transparent opacity-90 group-hover:opacity-40 transition-opacity duration-1000" />
 
-        <div className="absolute inset-0 p-12 flex flex-col justify-end">
-            <div className="overflow-hidden mb-4">
-                <span className="text-[var(--premium-gold)] text-[10px] uppercase tracking-[0.5em] font-bold block transform translate-y-full group-hover:translate-y-0 transition-transform duration-700">Explore Enclave</span>
-            </div>
-            <h4 className="text-4xl font-light mb-8 tracking-tight group-hover:text-[var(--premium-gold)] transition-colors duration-700">{dest.name}</h4>
-            <div className="w-12 h-[1px] bg-white/20 group-hover:w-full transition-all duration-1000 origin-left" />
+        {/* Sophisticated Gradient Overlay */}
+        <div className="absolute inset-0 bg-gradient-to-t from-[var(--ultra-dark)] via-[var(--ultra-dark)]/20 to-transparent opacity-80 group-hover:opacity-60 transition-opacity duration-700" />
 
-            <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none">
-                <div className="w-24 h-24 rounded-full border border-[var(--premium-gold)]/30 flex items-center justify-center scale-50 group-hover:scale-100 transition-transform duration-1000">
-                    <span className="text-[8px] uppercase tracking-widest text-[var(--premium-gold)] font-bold">Discover</span>
-                </div>
-            </div>
+        {/* Glass Label */}
+        <div className="absolute inset-x-8 bottom-8 p-8 backdrop-blur-md bg-white/[0.03] border border-white/10 flex flex-col items-center text-center translate-y-4 group-hover:translate-y-0 transition-transform duration-700">
+            <span className="text-[var(--premium-gold)] text-[9px] uppercase tracking-[0.3em] font-bold mb-3 opacity-0 group-hover:opacity-100 transition-opacity duration-500">Discover</span>
+            <h4 className="text-2xl font-serif italic text-white mb-4">{dest.name}</h4>
+            <div className="w-12 h-[1px] bg-[var(--premium-gold)] group-hover:w-full transition-all duration-700" />
         </div>
     </motion.div>
 );
